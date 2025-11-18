@@ -1,0 +1,38 @@
+\documentclass{article}
+
+\usepackage{autocases}
+
+\begin{document}
+  Display cases
+  \[
+    \begin{autocases}[d]
+      \frac12 if  x < 0 \\
+      0 if x > 0
+    \end{autocases}
+  \]
+  Display cases
+  \[
+    \begin{autocases}[display]
+      a \frac12 if  \\
+      as if alsdfkj
+    \end{autocases}
+  \]
+  Text cases
+  \[
+    \begin{autocases}[]
+      a \frac12 if  \\
+      as if alsdfkj
+    \end{autocases}
+  \]
+  Nested:
+  \[
+    \begin{autocases}[display]
+      a \frac12 if \text{Nest level 2 (display style)} \\
+      \begin{autocases}[]
+            a \frac12 if \text{Nest level 2 (not display style)} \\
+            as if \text{nest level 2}
+          \end{autocases} if \text{Nest level 1}
+    \end{autocases}
+  \]
+  
+\end{document}

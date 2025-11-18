@@ -1,0 +1,112 @@
+% autocases - Automatic formatting of "cases" environment.
+% 
+% (c) 2025 - Paul Wintz
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN archives
+% in directory macros/latex/base/lppl.txt.
+% 
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{autocases}[2025/11/11 v0.01 Automatic formatting of "cases" environment.]
+
+\RequirePackage{amsmath}% Provides "cases" environment.
+\RequirePackage{mathtools}% Provides "dcases" and "rcases" environment.
+
+\ExplSyntaxOn
+
+
+
+
+\tl_new:N \l__auto_cases_env_body_tl
+
+% \NewDocumentEnvironment {autocases} {b}
+%   {
+% 
+%     \parse
+% 
+%     % Store the body of the environment in a variable, as a token list.
+%     \tl_set:Nn \l__auto_cases_env_body_tl { #1 }
+% 
+%     % Search for every control sequences immediately followed by "if" 
+%     % and insert a space between so the subsequent regex works. 
+%     \regex_replace_all:nnN { (\c{.*}) if } { \1\ if } \l__auto_cases_env_body_tl
+% 
+%     % Search and replace "<space>if<space>" with ", \quad & \text{if }"
+%     \regex_replace_all:nnN { \s+if\s+ } { \c{quad} \& \c{textup}\{if\ \} } \l__auto_cases_env_body_tl
+%     
+%     % ⋘──────────  Search and replace "otherwise" with ", \quad & \text{otherwise}" ──────────⋙
+%     \regex_replace_all:nnN { otherwise } { \c{quad} \& \c{textup}\{otherwise\} } \l__auto_cases_env_body_tl
+%     
+%     % Output the result.
+%     \begin{cases}
+%       \tl_use:N \l__auto_cases_env_body_tl
+%     \end{cases}
+%   }{}
+
+% \NewDocumentEnvironment {autodcases} {b} {
+%     
+%     % Store the body of the environment in a variable, as a token list.
+%     \tl_set:Nn \l__auto_cases_env_body_tl { #1 }
+% 
+%     % Search for every control sequences immediately followed by "if" 
+%     % and insert a space between so the subsequent regex works. 
+%     \regex_replace_all:nnN { (\c{.*}) if } { \1\ if } \l__auto_cases_env_body_tl
+% 
+%     % Search and replace "<space>if<space>" with ", \quad & \text{if }"
+%     \regex_replace_all:nnN { \s+if\s+ } { \c{quad} \& \c{textup}\{if\ \} } \l__auto_cases_env_body_tl
+% 
+%     % Search and replace "otherwise" with ", \quad & \text{otherwise}"
+%     \regex_replace_all:nnN { otherwise } { \c{quad} \& \c{textup}\{otherwise\} } \l__auto_cases_env_body_tl
+% 
+%     % Output the result.
+%     \begin{dcases}
+%       \tl_use:N \l__auto_cases_env_body_tl
+%     \end{dcases}
+%   }{}
+% \ExplSyntaxOff
+
+\NewDocumentEnvironment{autocases}{O{} b}{
+    % ╭─────────────────────────────────────────────────╮
+    % │             Setup Key-value Options             │
+    % ╰─────────────────────────────────────────────────╯
+    
+    % ⋘────────── Default values ──────────⋙
+    \bool_set:Nn \l__auto_cases_use_display_cases_bool   { \c_false_bool }
+
+    \keys_define:nn { autocases }{% Define list of key-value options
+      % ───── Define Boolean Key-Value Option: "display" ─────
+      display .bool_set:N = \l__auto_cases_use_display_cases_bool,
+      d .bool_set:N = \l__auto_cases_use_display_cases_bool,
+    }
+    \keys_set:nn { autocases } { #1 }
+
+    % Store the body of the environment in a variable, as a token list.
+    \tl_set:Nn \l__auto_cases_env_body_tl { #2 }
+
+    % Search for every control sequences immediately followed by "if" 
+    % and insert a space between so the subsequent regex works. 
+    \regex_replace_all:nnN { (\c{.*}) if } { \1\ if } \l__auto_cases_env_body_tl
+
+    % Search and replace "<space>if<space>" with ", \quad & \text{if }"
+    \regex_replace_all:nnN { \s+if\s+ } { \c{quad} \& \c{textup}\{if\ \} } \l__auto_cases_env_body_tl
+
+    % ⋘──────────  Search and replace "otherwise" with " \quad & \text{otherwise}" ──────────⋙
+    \regex_replace_all:nnN { otherwise } { \c{quad} \& \c{textup}\{otherwise\} } \l__auto_cases_env_body_tl
+    
+    % Output the result.
+    \bool_if:NTF \l__auto_cases_use_display_cases_bool 
+      {% If "display cases"
+        \begin{dcases}
+          \tl_use:N \l__auto_cases_env_body_tl
+        \end{dcases}
+      }{% If not "display cases"
+        \begin{cases}
+          \tl_use:N \l__auto_cases_env_body_tl
+        \end{cases}
+      }
+}{}
+
+
+\endinput% Stop input here when this file is loaded.
+%
+% End of file `autocases.sty'.
